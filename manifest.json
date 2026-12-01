@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SOL｜HeyGen 新造型队列",
+  "version": "0.9.18",
+  "description": "批量添加 HeyGen 新造型，录制当前标签页的网络请求并自动导出脱敏 HAR。",
+  "minimum_chrome_version": "120",
+  "incognito": "split",
+  "permissions": ["alarms", "storage", "downloads", "activeTab", "contextMenus", "webRequest"],
+  "host_permissions": ["https://app.heygen.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" },
+  "action": { "default_title": "打开 SOL｜HeyGen 新造型队列" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://app.heygen.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["wire.js"]
+    },
+    {
+      "matches": ["https://app.heygen.com/*"],
+      "run_at": "document_idle",
+      "js": ["vault-client.js", "queue.js", "panel.js", "draft-controls.js", "draft-panel.js"],
+      "css": ["panel.css", "draft-panel.css"]
+    }
+  ]
+}

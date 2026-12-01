@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOL 网络记录</title>
+  <link rel="stylesheet" href="network.css">
+  <script defer src="network-model.js"></script>
+  <script defer src="network-panel.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <div>
+        <h1>SOL 网络记录</h1>
+        <p id="target">正在读取目标标签页</p>
+      </div>
+      <span id="badge" class="badge">未录制</span>
+    </header>
+    <section class="toolbar" aria-label="录制控制">
+      <button id="start" class="primary" disabled>开始录制</button>
+      <button id="stop" disabled>停止并保存</button>
+      <button id="clear" disabled>清空列表</button>
+      <button id="export" disabled>导出 HAR</button>
+      <label class="scope"><input id="cross" type="checkbox"> 包含跨域请求</label>
+    </section>
+    <p class="hint" id="scope-hint">默认记录当前网站。请求路径会脱敏，请求头和正文省略。</p>
+    <p id="message" role="status" hidden></p>
+    <section class="list-view" aria-label="请求列表">
+      <div class="filters">
+        <label class="search"><span>筛选请求</span><input id="filter" type="search" placeholder="搜索方法、路径、域名或状态码"></label>
+        <label><span>资源类型</span>
+          <select id="type">
+            <option value="">全部</option>
+            <option value="xmlhttprequest">Fetch / XHR</option>
+            <option value="main_frame">文档</option>
+            <option value="image">图片</option>
+            <option value="script">脚本</option>
+            <option value="stylesheet">样式</option>
+            <option value="media">媒体</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+        <label class="check"><input id="failed" type="checkbox"> 只看错误</label>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">请求</th><th scope="col">方法</th><th scope="col">状态</th><th scope="col">类型</th><th scope="col">耗时</th><th scope="col">开始</th></tr>
+          </thead>
+          <tbody id="requests"></tbody>
+        </table>
+        <p id="empty">点「开始录制」，然后回到目标标签页操作。</p>
+      </div>
+      <footer class="list-footer">
+        <p id="count">0 条请求</p>
+        <div><button id="prev" aria-label="上一页" disabled>上一页</button><button id="next" aria-label="下一页" disabled>下一页</button></div>
+      </footer>
+    </section>
+    <section id="details" aria-label="请求详情" hidden>
+      <div class="details-title"><h2>请求详情</h2><button id="close-details" aria-label="关闭请求详情">关闭</button></div>
+      <dl id="facts"></dl>
+    </section>
+  </main>
+</body>
+</html>
